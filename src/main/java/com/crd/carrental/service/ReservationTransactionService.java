@@ -9,6 +9,9 @@ import com.crd.carrental.domain.exception.ReservationNotFoundException;
 import com.crd.carrental.repository.CarRepository;
 import com.crd.carrental.repository.FleetRepository;
 import com.crd.carrental.repository.ReservationRepository;
+
+import jakarta.validation.constraints.NotNull;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -53,8 +56,7 @@ public class ReservationTransactionService {
     }
 
     @Transactional
-    public Reservation reserve(ReserveCommand command) {
-        Objects.requireNonNull(command, "command");
+    public Reservation reserve(@NotNull ReserveCommand command) {
         Instant now = clock.instant();
         RentalPeriod period = RentalPeriod.of(command.startTime(), command.numberOfDays());
         period.validateStartNotInPast(now);

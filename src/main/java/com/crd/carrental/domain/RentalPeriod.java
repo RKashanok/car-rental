@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.Objects;
 
 public record RentalPeriod(@NotNull Instant startTime, @NotNull Instant endTime, int numberOfDays) {
 
@@ -27,8 +26,7 @@ public record RentalPeriod(@NotNull Instant startTime, @NotNull Instant endTime,
                 numberOfDays);
     }
 
-    public void validateStartNotInPast(Instant now) {
-        Objects.requireNonNull(now, "now");
+    public void validateStartNotInPast(@NotNull Instant now) {
         if (startTime.isBefore(now)) {
             throw new InvalidReservationRequestException("startTime must not be in the past");
         }
